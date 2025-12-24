@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS TET Hindi Pedagogy – Part 3</title>
+
+<style>
+body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:10px}
+.container{max-width:900px;margin:auto;background:#fff;padding:15px;border-radius:10px}
+h2{text-align:center;color:#2c3e50}
+.timer{text-align:center;font-size:18px;color:#c0392b;font-weight:bold;margin-bottom:15px}
+.question{margin-bottom:15px;padding:10px;border-bottom:1px solid #ddd}
+.question p{font-weight:bold}
+.options label{display:block;margin:5px 0;cursor:pointer}
+.correct{background:#d4edda;padding:5px}
+.wrong{background:#f8d7da;padding:5px}
+button{width:100%;padding:12px;font-size:16px;background:#2980b9;color:#fff;border:none;border-radius:5px}
+.result{text-align:center;font-size:18px;font-weight:bold;margin-top:20px}
+footer{text-align:center;font-weight:bold;margin-top:30px;color:#2c3e50}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>TS TET Paper II – Hindi Pedagogy (PART – 3)</h2>
+<div class="timer" id="timer">Time Left: 20:00</div>
+
+<form id="quizForm">
+
+<script>
+const questions = [
+{q:"हिंदी व्याकरण शिक्षण का मुख्य उद्देश्य क्या है?",o:["नियम रटाना","भाषा का सही प्रयोग","अंक प्राप्ति","अनुशासन"],a:1},
+{q:"व्याकरण शिक्षण में सबसे उपयुक्त विधि कौन सी है?",o:["Deductive","Inductive","Lecture","Translation"],a:1},
+{q:"उदाहरण से नियम निकालने की विधि क्या कहलाती है?",o:["Deductive","Inductive","Narration","Lecture"],a:1},
+{q:"व्याकरण को भाषा से अलग क्यों नहीं पढ़ाना चाहिए?",o:["समय बचाने","भाषा प्रयोग हेतु","डर के कारण","परीक्षा हेतु"],a:1},
+{q:"व्याकरण शिक्षण में दैनिक जीवन वाक्यों का उपयोग क्यों?",o:["रुचि बढ़ाने","रटना","डर","अनुशासन"],a:0},
+{q:"भाषा सीखते समय छात्र द्वारा की गई गलती क्या दर्शाती है?",o:["असफलता","प्राकृतिक प्रक्रिया","आलस्य","अयोग्यता"],a:1},
+{q:"त्रुटियाँ भाषा अधिगम में क्यों आवश्यक मानी जाती हैं?",o:["डर के लिए","सीखने की प्रक्रिया","अंक घटाने","अनुशासन"],a:1},
+{q:"भाषा त्रुटियों का सही उपचार क्या है?",o:["दंड","तुरंत सुधार","अभ्यास व मार्गदर्शन","अनदेखा"],a:2},
+{q:"छात्र बार-बार एक ही गलती क्यों करता है?",o:["आलस्य","अभ्यास की कमी","जानबूझकर","पुस्तक दोष"],a:1},
+{q:"व्याकरण शिक्षण में Drill का अर्थ क्या है?",o:["रटना","नियम समझाना","निरंतर अभ्यास","दंड"],a:2},
+{q:"Drill का प्रयोग कब किया जाना चाहिए?",o:["हमेशा","नियम समझने के बाद","पहले","परीक्षा समय"],a:1},
+{q:"अत्यधिक Drill का परिणाम क्या हो सकता है?",o:["रुचि बढ़े","बोरियत","समझ बढ़े","सृजनात्मकता"],a:1},
+{q:"व्याकरण शिक्षण में खेल आधारित गतिविधियाँ क्यों?",o:["मनोरंजन","रुचि व सहभागिता","समय नष्ट","अनुशासन"],a:1},
+{q:"भाषा त्रुटि सुधार में शिक्षक की भूमिका?",o:["दंडाधिकारी","मार्गदर्शक","नियंत्रक","परीक्षक"],a:1},
+{q:"छात्र की गलती सुधारते समय क्या ध्यान रखें?",o:["सबके सामने","तुरंत डांट","सकारात्मक दृष्टि","अंक काटना"],a:2},
+{q:"व्याकरण शिक्षण का सर्वोत्तम तरीका?",o:["नियम सूची","भाषा प्रयोग","अनुवाद","रटना"],a:1},
+{q:"छात्र की भाषा त्रुटि किससे जुड़ी होती है?",o:["डर","सीखने की अवस्था","अनुशासन","पुस्तक"],a:1},
+{q:"Inductive विधि किस स्तर के लिए अधिक उपयुक्त?",o:["उच्च","माध्यमिक","प्राथमिक","सभी"],a:3},
+{q:"व्याकरण नियम कब प्रस्तुत करने चाहिए?",o:["पहले","अंत में","उदाहरणों के बाद","परीक्षा से पहले"],a:2},
+{q:"भाषा शिक्षण में Drill का उद्देश्य?",o:["डर","सही प्रयोग","अंक","अनुशासन"],a:1},
+{q:"भाषा त्रुटियाँ किसे दर्शाती हैं?",o:["असफलता","सीखने की प्रगति","अज्ञान","आलस्य"],a:1},
+{q:"छात्र को स्वयं गलती पहचानने देना क्यों?",o:["समय नष्ट","आत्मविश्वास हेतु","डर","अनुशासन"],a:1},
+{q:"व्याकरण शिक्षण में कार्यपत्रक क्यों उपयोगी?",o:["रटना","अभ्यास","दंड","परीक्षा"],a:1},
+{q:"भाषा त्रुटि सुधार में कौन सा दृष्टिकोण सही?",o:["नकारात्मक","सकारात्मक","उपेक्षा","दंड"],a:1},
+{q:"Drill और Practice से क्या विकसित होता है?",o:["रुचि","सही भाषा प्रयोग","डर","थकान"],a:1},
+{q:"भाषा शिक्षण में त्रुटि विश्लेषण क्यों?",o:["अंक","समस्या पहचान","दंड","अनुशासन"],a:1},
+{q:"व्याकरण शिक्षण में उदाहरणों का महत्व?",o:["समय","समझ","डर","अंक"],a:1},
+{q:"भाषा त्रुटियों को तुरंत ठीक क्यों नहीं करना चाहिए?",o:["डर","प्रवाह न टूटे","समय","अंक"],a:1},
+{q:"व्याकरण शिक्षण में सृजनात्मकता कैसे?",o:["रटना","वाक्य निर्माण","डर","नियम"],a:1},
+{q:"व्याकरण शिक्षण का अंतिम लक्ष्य?",o:["नियम ज्ञान","सही भाषा प्रयोग","अंक","परीक्षा"],a:1}
+];
+
+questions.forEach((q,i)=>{
+document.write(`<div class="question">
+<p>Q${i+1}. ${q.q}</p>
+${q.o.map((op,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${op}</label>`).join("")}
+</div>`);
+});
+</script>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+</form>
+
+<div class="result" id="result"></div>
+
+<footer>
+Prepared & Designed by<br>
+A Muninder Raju<br>
+GHM ZPHS CHINCHOLI B Nirmal Dist<br>
+muninderadluri@gmail.com
+</footer>
+</div>
+
+<script>
+let t=20*60;
+const timer=document.getElementById("timer");
+const intv=setInterval(()=>{
+let m=Math.floor(t/60),s=t%60;
+timer.textContent=`Time Left: ${m}:${s<10?'0'+s:s}`;
+t--;
+if(t<0){clearInterval(intv);submitQuiz();}
+},1000);
+
+function submitQuiz(){
+let score=0;
+questions.forEach((q,i)=>{
+let sel=document.querySelector(`input[name=q${i}]:checked`);
+if(sel){
+document.getElementsByName(`q${i}`).forEach(r=>{
+if(r.checked && r.value==q.a){score++;r.parentElement.classList.add("correct");}
+else if(r.checked){r.parentElement.classList.add("wrong");}
+});
+}
+});
+document.getElementById("result").innerHTML=
+`Score: ${score}/30 <br> Percentage: ${(score/30*100).toFixed(2)}%`;
+}
+</script>
+
+</body>
+</html>
